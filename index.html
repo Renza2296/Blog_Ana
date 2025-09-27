@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Colombia Travel Bucket List — Coffee Axis</title>
+  <meta name="description" content="Blog: Colombia Travel Bucket List — Coffee Axis. Guide, experiences, tips and activities.">
+  <style>
+    /* RESET */
+    * {box-sizing: border-box; margin:0; padding:0;}
+    html,body{height:100%;}
+    body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height:1.45;
+  color:#1b1b1b;
+  background: #6667AB; /* Pantone Very Peri */
+  padding-bottom:40px;
+    }
+
+    /* LAYOUT */
+    .container{max-width:960px; margin:24px auto; padding:20px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:56px;height:56px;border-radius:8px;object-fit:cover;border:2px solid #e6eefb}
+    h1{font-size:1.6rem}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: max-height 0.3s;
+    }
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      margin-left: 10px;
+      background: linear-gradient(90deg, #0366d6 60%, #5a8dee 100%);
+      padding: 8px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(3,102,214,0.13);
+      border: none;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    nav a:hover, nav a:focus {
+      background: #024b9a;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(3,102,214,0.18);
+    }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 28px;
+      height: 4px;
+      margin: 4px auto;
+      background: #0366d6;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    @media (max-width: 700px) {
+      nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0;
+        width: 180px;
+        max-height: 0;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(3,102,214,0.08);
+        border-radius: 0 0 10px 10px;
+        padding: 0 0 8px 0;
+        transition: max-height 0.3s;
+      }
+      nav.open {
+        max-height: 300px;
+        padding: 8px 0 8px 0;
+      }
+      nav a {
+        margin: 10px 18px 0 0;
+        display: block;
+        width: 100%;
+      }
+      .nav-toggle {
+        display: flex;
+      }
+    }
+    .hero{
+      margin-top:18px;padding:18px;border-radius:12px;
+      background: linear-gradient(90deg, #eaf6ff, #fff);
+      display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+    }
+    .hero .intro{max-width:68%}
+    .cta{padding:10px 14px;border-radius:10px;background:#0366d6;color:white;text-decoration:none;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    section.card{background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(3,102,214,0.06)}
+  section.card{margin-bottom: 22px;}
+    section.card h2{margin-bottom:8px;font-size:1.05rem;color:#083259}
+    .tag{display:inline-block;font-size:0.8rem;padding:6px 8px;border-radius:999px;background:#eef6ff;color:#0366d6;margin:6px 6px 0 0}
+
+    /* Full width article */
+    article.post{margin-top:18px;padding:18px;border-radius:12px;background:white;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .post p{margin:10px 0}
+    ul.tips{margin-left:18px;margin-top:8px}
+    footer{margin-top:20px;text-align:center;color:#666;font-size:0.9rem}
+
+    /* Responsive */
+    @media (max-width:820px){
+      .grid{grid-template-columns:1fr}
+      .hero{grid-template-columns:1fr}
+      .brand img{width:48px;height:48px}
+    }
+
+    /* Small components */
+    .places-list{list-style:none;padding-left:0}
+    .places-list li{padding:8px 0;border-bottom:1px dashed #eef6ff}
+    .img-spot{width:100%;height:200px;border-radius:8px;object-fit:cover;margin-top:8px}
+    .small{font-size:0.9rem;color:#35424a}
+    .muted{color:#667085;font-size:0.9rem}
+    .center{display:flex;gap:8px;align-items:center;justify-content:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+  <header style="position:relative;">
+      <div class="brand">
+        <img src="header1.jpeg" alt="Blog Icon" style="width:48px;height:48px;border-radius:8px;object-fit:cover;border:2px solid #e6eefb">
+        <div>
+          <h1>Colombia Travel Bucket List</h1>
+          <div class="muted">Destination: Coffee Axis — Practical guide and personal experience</div>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="main-nav" aria-label="Navegación principal">
+  <a href="#home">Home</a>
+  <a href="#where">Where to go</a>
+  <a href="#what">What to do</a>
+  <a href="#tips">Travel tips</a>
+      </nav>
+    </header>
+
+    <!-- HERO / LANDING -->
+    <section class="hero" id="home" role="region" aria-labelledby="hero-title">
+      <div class="intro">
+        <h2 id="hero-title">Coffee Axis: coffee, mountains and tradition</h2>
+        <p class="small">Discover Salento, Cocora Valley, coffee farms, and traditions that make this region a must-visit. This blog shares recommendations, a personal story, and useful tips to plan your trip.</p>
+        <div style="margin-top:10px">
+          <span class="tag">Coffee</span>
+          <span class="tag">Cocora Valley</span>
+          <span class="tag">Salento</span>
+        </div>
+      </div>
+      <div class="center">
+        <a class="cta" href="#what">See activities</a>
+      </div>
+    </section>
+
+    <!-- GRID: vocab/article/experience/mini map -->
+    <div class="grid" aria-hidden="false">
+      <section class="card" aria-labelledby="vocab">
+        <h2 id="vocab">Key Vocabulary</h2>
+        <p class="small">
+          Coffee, farms, beautiful mountains, Salento, Cocora Valley, culture, tradition, festival, use to.<br>
+          Salento, Cocora Valley, Finlandia village, traditional houses, palm trees, handicrafts.<br>
+          Local farm, Willys jeep, Colombian coffee, horseback, photo. Andean condor.<br>
+          Clothes and shoes, hiking, Coffee Cultural Festival, camera
+        </p>
+        <p class="muted">Words to use in your descriptions and for SEO optimization.</p>
+      </section>
+
+    <section class="card" aria-labelledby="article">
+  <h2 id="article">Article / Introduction</h2>
+  <p>When I traveled to the Coffee Axis, I discovered beautiful mountains, coffee farms, and friendly people. I used to think coffee was just a drink, but this trip showed me its cultural importance. The Coffee Axis should be on every traveler's list.</p>
+  <img class="img-spot" src="eje1.jpeg" alt="Coffee Axis view">
+      </section>
+
+      <section class="card" id="experience" aria-labelledby="exp">
+        <h2 id="exp">My travel experience</h2>
+        <p class="small">Before this trip, I thought coffee was just a drink, but exploring the Coffee Axis revealed its true cultural value for Colombia. I took a tour of a local coffee farm, rode in a Willys jeep, and hiked through Cocora Valley, enjoying unforgettable landscapes and the aroma of freshly brewed coffee. Each experience allowed me to connect with local people and understand their passion for their land and traditions.</p>
+      </section>
+
+    </div>
+
+    <!-- WHERE TO GO -->
+  <section class="post card" id="where" aria-labelledby="where-title">
+      <h2 id="where-title">Where to go — Main places</h2>
+      <p>Main recommendation: <strong>Salento</strong> and <strong>Cocora Valley</strong>. Don't miss:</p>
+      <div style="display: flex; gap: 10px; margin: 12px 0 18px 0; justify-content: center; flex-wrap: wrap;">
+        <img src="salento1.jpg" alt="Salento" style="width: 32%; min-width: 160px; border-radius: 8px; object-fit: cover; max-height: 160px;">
+        <img src="cocora1.jpeg" alt="Valle de Cocora 1" style="width: 32%; min-width: 160px; border-radius: 8px; object-fit: cover; max-height: 160px;">
+        <img src="mirador1.jpg" alt="Mirador en el Eje Cafetero" style="width: 32%; min-width: 160px; border-radius: 8px; object-fit: cover; max-height: 160px;">
+      </div>
+      <p class="small" style="margin-bottom:10px;">Don't miss Salento, a colorful town with traditional houses and spectacular views. You should also visit the Cocora Valley, home to the tallest wax palm trees in the world, and the Finlandia village, which has a stunning viewpoint. If you walk the trail, you'll enjoy breathtaking landscapes. Don't forget to browse the craft shops, you might find unique handicrafts.</p>
+      <ul class="places-list" style="margin-bottom:0;">
+        <li><strong>Salento:</strong> Colorful village with traditional houses and handicraft shops.</li>
+        <li><strong>Cocora Valley:</strong> Home to the tallest wax palms in the world; perfect for hiking and photos.</li>
+        <li><strong>Finlandia (viewpoint):</strong> A great spot for panoramic views.</li>
+      </ul>
+      
+    </section>
+
+    <!-- WHAT TO DO -->
+  <section class="post card" id="what" aria-labelledby="what-title">
+      <h2 id="what-title">What to do — Must-do activities</h2>
+      <p class="small">You must take a coffee tour at a local farm and learn how coffee is planted, harvested, and roasted. Don't miss a cup of freshly brewed Colombian coffee; the flavor will leave you speechless! You can also hop in a Willys jeep to explore the mountains or hang out in Salento's main square and soak up the local atmosphere. In the Cocora Valley, you can go horseback riding through farms and beautiful mountain trails, as well as beautiful photo ops. If you're lucky, you might even see the Andean condor.</p>
+      <img class="img-spot" src="comida1.jpeg" alt="Typical food of the Coffee Axis">
+    </section>
+
+    <!-- TRAVEL TIPS -->
+  <section class="post card" id="tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">Travel tips</h2>
+      <p class="small">You must wear comfortable clothes and shoes for walking and hiking. You should bring a raincoat, because the weather can change quickly in the mountains. If you visit in June, you could take part in the Coffee Cultural Festival. Finally, don’t forget to charge your camera — the landscapes are unforgettable.</p>
+    </section>
+
+    <!-- SIMPLE FOOTER / CONTACT -->
+    <footer>
+  <p style="font-size:1.15rem;font-weight:700;color:#fff;text-align:center;letter-spacing:0.5px;margin:28px 0 0 0;">By Ana Maria Varon Villamarin</p>
+    </footer>
+  </div>
+
+  <script>
+    // Menú hamburguesa responsive
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('main-nav');
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Cerrar menú al hacer clic en un enlace (en móvil)
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if(window.innerWidth <= 700) {
+          nav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', false);
+        }
+      });
+    });
+
+    // Smooth scroll para anclas
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
